@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>熊本渋滞 使い方</title>
+<meta name="description" content="熊本渋滞アプリの使い方。渋滞で困った場所の記録のしかたと、みんなの地図の見方を、画面の写真つきで紹介します。">
+<link rel="icon" href="images/icon.png">
+<style>
+:root{color-scheme:light dark;--bg:#fffdfb;--ink:#2b2420;--sub:#6b5f58;--red:#a3231c;--sun:#ffc83d;--sunink:#2b2420;--soft:#ffeee6;--line:#ecdcd2}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1a19;--ink:#f1ebe7;--sub:#b9ada6;--red:#f0a196;--sun:#5a3f08;--sunink:#fff3d6;--soft:#33231f;--line:#453833}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.35;margin:0;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(34px,6vw,54px);text-indent:-.5em}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:21px}
+p{margin:.6em 0 0;max-width:36em}a{color:var(--red)}img{max-width:100%;height:auto;display:block}
+.band{padding:clamp(44px,7vw,84px) max(5vw,18px)}.in{max-width:1040px;margin:auto}
+.phone{width:min(100%,280px);margin:auto;border:7px solid #211d1b;border-radius:40px;overflow:hidden;background:#211d1b}
+.phone img{width:100%;border-radius:32px}
+.hero{background:var(--sun);color:var(--sunink);padding-bottom:0;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center}
+.hero .phone{height:480px;border-bottom:0;border-radius:40px 40px 0 0;align-self:end;width:min(100%,310px)}
+.name{display:flex;gap:12px;align-items:center;font-weight:700;margin:0 0 18px}.name img{width:52px;border-radius:12px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 44px}
+.jump a{background:var(--bg);color:var(--ink);text-decoration:none;font-weight:700;padding:8px 18px;border-radius:99px;min-height:44px}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.stop{background:var(--red);color:var(--bg);padding-block:20px;font-weight:700}.stop p{margin:0 auto;max-width:1040px}
+.step{display:grid;grid-template-columns:1fr 300px;gap:24px 56px;align-items:center;margin-top:48px}
+.step.flip{grid-template-columns:300px 1fr}.step.flip .phone{order:-1}
+ol{list-style:none;margin:0;padding:0;counter-reset:n}
+ol li{counter-increment:n;position:relative;padding:0 0 26px 56px}
+ol li::before{content:counter(n);position:absolute;left:0;top:-3px;width:38px;height:38px;border-radius:50%;background:var(--sun);color:var(--sunink);font-weight:700;display:grid;place-items:center}
+ol .or{counter-increment:none}ol .or::before{content:"";background:none}
+.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.faces li{background:var(--bg);border-radius:18px;padding:18px 8px;text-align:center;font-weight:700}
+.faces span{display:block;font-size:44px;line-height:1.3}
+.soft{background:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:32px}
+.scale{display:flex;gap:3px;margin-top:18px;max-width:420px;font-size:14px;text-align:center}
+.scale span{flex:1}.scale i{display:block;height:20px;border-radius:5px;background:var(--c)}
+dl{margin:28px 0 0}dl div{display:grid;grid-template-columns:15em 1fr;gap:4px 32px;padding:20px 0;border-top:1px solid var(--line)}
+dt{font-weight:700}dd{margin:0;max-width:36em}
+.note{color:var(--sub);font-size:14px}
+footer{background:var(--sun);color:var(--sunink)}footer a{color:inherit}
+footer ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:4px 28px}footer li a{display:inline-block;padding:8px 0}
+@media(max-width:700px){.hero .in,.step,.step.flip,.two{grid-template-columns:minmax(0,1fr)}.step.flip .phone{order:0}.hero .phone{height:380px}.jump{margin-bottom:12px}dl div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<div>
+<p class="name"><img src="images/icon.png" alt="" width="52" height="52">熊本渋滞</p>
+<h1>「ここ、いつも混む」を地図に残そう</h1>
+<p>熊本県内の渋滞で困っている場所を、みんなの投票で地図にするアプリです。会員登録はいりません。顔を選んで、場所をたしかめて、記録するだけです。</p>
+<nav class="jump" aria-label="ページ内の案内"><a href="#record">記録する</a><a href="#map">地図を見る</a><a href="#know">知っておいてほしいこと</a></nav>
+</div>
+<div class="phone"><img src="images/map.jpg" width="640" height="1391" alt="みんなの地図の画面。票が集まった道ほど濃い赤のマスで表示されている"></div>
+</div></header>
+
+<div class="band stop"><p>運転中は操作しないでください。車を停めてから使うか、家に着いてからゆっくり記録してください。</p></div>
+
+<main>
+<section class="band" id="record"><div class="in">
+<h2>渋滞を記録する</h2>
+<p>下の「記録」を開きます。今いる場所なら、顔を押すところから始められます。</p>
+<div class="step">
+<ol>
+<li><h3>今の気持ちに近い顔を押す</h3><p>現在地を調べて、地図に場所を表示します。はじめて使うときは、位置情報を使ってよいか聞かれます。</p></li>
+<li class="or"><h3>別の場所なら、地図をタップ</h3><p>通り過ぎた交差点なども選べます。位置情報を許可しなくても、この方法で記録できます。</p></li>
+</ol>
+<div class="phone"><img src="images/record.jpg" loading="lazy" width="640" height="1391" alt="記録の画面。地図の下に、イライラ、かなり、限界の3つの顔が並んでいる"></div>
+</div>
+<div class="step flip">
+<ol style="counter-reset:n 1">
+<li><h3>オレンジの枠をたしかめる</h3><p>枠の中が、記録される場所です。ずれていたら、地図を動かすかタップすると選び直せます。</p></li>
+<li><h3>時間帯をたしかめる</h3><p>あとから記録するときは、渋滞した時間帯に変えます。選べるのは今日と昨日です。「右折待ち」や「工事」などの原因は、分かるときだけで大丈夫です。</p></li>
+<li><h3>「この内容で記録」を押す</h3><p>「投票ありがとう」と出たら完了です。</p></li>
+</ol>
+<div class="phone"><img src="images/vote.jpg" loading="lazy" width="640" height="1391" alt="記録する内容の確認画面。選んだ場所がオレンジの枠で囲まれ、下に「この内容で記録」ボタンがある"></div>
+</div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>顔は3つ。感じたままでどうぞ</h2>
+<ul class="faces" style="margin-top:28px"><li><span aria-hidden="true">😤</span>イライラ</li><li><span aria-hidden="true">😡</span>かなり</li><li><span aria-hidden="true">🤯</span>限界</li></ul>
+<div class="two">
+<div><h3>押し間違えても大丈夫</h3><p>記録してから5分間は、「記録」の画面に「直前の1票を取り消す」が出ます。押すと、その1票を取り消せます。</p></div>
+<div><h3>1日15票まで</h3><p>残りの票は「記録」の画面に出ています。夜中の0時に15票へ戻ります。同じ場所、同じ日、同じ時間帯への投票は1票です。</p></div>
+</div>
+</div></section>
+
+<section class="band" id="map"><div class="in">
+<h2>みんなの地図を見る</h2>
+<p>下の「みんなの地図」を開くと、票が集まった場所に色が付いています。見るだけなので、触っても投票にはなりません。</p>
+<div class="two">
+<div><h3>色が濃いほど、票が多い</h3>
+<div class="scale" role="img" aria-label="色は5段階。1票から、3票から、6票から、10票から、20票から"><span><i style="--c:#f9bfae"></i>1〜</span><span><i style="--c:#f18d74"></i>3〜</span><span><i style="--c:#dd4f3c"></i>6〜</span><span><i style="--c:#a8211d"></i>10〜</span><span><i style="--c:#640d0d"></i>20〜票</span></div>
+<p class="note">iPhone をダークモードにしているときは逆に、明るい色ほど票が多い場所です。</p></div>
+<div><h3>マスをタップすると、票数が出る</h3><p>地図を拡大するとマスが細かくなり、いちばん細かいと約60m四方です。自分の票が見えないときは、拡大するか「更新」を押してみてください。</p></div>
+</div>
+<div class="step">
+<div><h3>朝だけ、平日だけ、も見られます</h3><p>画面の上の「朝・昼・夕方・夜」で、時間帯をすぐに切り替えられます。右のつまみの印を押すと、期間や曜日も選べます。</p><p>「色の決め方」を「ひどさ加味」にすると、イライラ1点、かなり2点、限界3点の合計で色が付きます。元に戻すときは「条件を消す」を押します。</p></div>
+<div class="phone"><img src="images/filter.jpg" loading="lazy" width="640" height="1391" alt="絞り込みの画面。期間、時間帯、曜日、色の決め方を選べる"></div>
+</div>
+<div class="step flip">
+<div><h3>ワースト10で、困っている場所が分かる</h3><p>「ワースト10」を押すと、直近7日間に票が集まった場所が順に並びます。気になる場所を押すと、地図で見られます。</p><p>載るのは、3人以上が投票した場所だけです。まだ票が少ないときは、順位が出ないことがあります。</p></div>
+<div class="phone"><img src="images/worst10.jpg" loading="lazy" width="640" height="1391" alt="ワースト10の画面。場所の名前と、票数、人数が順位で並んでいる"></div>
+</div>
+<p class="note" style="margin-top:36px">画面の票数と順位は見本です。実際の投票結果ではありません。</p>
+</div></section>
+
+<section class="band soft" id="know"><div class="in">
+<h2>知っておいてほしいこと</h2>
+<dl>
+<div><dt>自宅の近くには投票しないでください</dt><dd>1人だけの投票も、地図に表示されます。自宅など、知られたくない場所は避けてください。</dd></div>
+<div><dt>今の渋滞情報ではありません</dt><dd>渋滞を測ったものではなく、アプリを使う人の投票結果です。熊本県・熊本市の公式アプリでもありません。</dd></div>
+<div><dt>投票できるのは熊本県内だけです</dt><dd>県の外にいるときも、地図で県内の場所を選べば投票できます。</dd></div>
+<div><dt>名前や緯度・経度は保存しません</dt><dd>場所は、約60m四方のマスの番号で保存します。くわしくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</dd></div>
+<div><dt>投票はまとめて消せます</dt><dd>「設定」の「投票データを削除」で、これまでの投票がすべて消えます。元には戻せず、その日はもう投票できません。機種変更をするときは、その前に削除してください。</dd></div>
+</dl>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+<h2>困ったときは</h2>
+<p>よくある質問はサポートページにまとめています。見つからないときは、メールでお気軽にどうぞ。</p>
+<ul><li><a href="support.html">サポート</a></li><li><a href="privacy.html">プライバシーポリシー</a></li><li><a href="mailto:soshiro.app@gmail.com">soshiro.app@gmail.com</a></li><li><a href="https://x.com/soshiro_app">X（@soshiro_app）</a></li></ul>
+</div></footer>
+</body>
+</html>
